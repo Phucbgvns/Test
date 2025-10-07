@@ -1,258 +1,236 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg width="720" height="1280" viewBox="0 0 720 1280" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg width="720" height="1286" viewBox="0 0 720 1286" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Figma-like high fidelity calendar screen -->
   <defs>
-    <linearGradient id="bgGradient" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#EEE8FF"/>
-      <stop offset="100%" stop-color="#F7F5FF"/>
+    <!-- Background -->
+    <linearGradient id="bg" x1="0" y1="0" x2="720" y2="1286" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#EFEBFF"/>
+      <stop offset="1" stop-color="#FAF9FF"/>
     </linearGradient>
 
-    <radialGradient id="blobPurple" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(120 220) rotate(45) scale(420 360)">
-      <stop offset="0" stop-color="#BDA8FF" stop-opacity="0.65"/>
-      <stop offset="1" stop-color="#BDA8FF" stop-opacity="0"/>
+    <!-- Blobs -->
+    <radialGradient id="blob1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(96 230) rotate(40) scale(420 360)">
+      <stop stop-color="#C7BBFF" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#C7BBFF" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="blobLavender" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(80 1040) rotate(0) scale(540 420)">
-      <stop offset="0" stop-color="#D6CEFF" stop-opacity="0.75"/>
-      <stop offset="1" stop-color="#D6CEFF" stop-opacity="0"/>
+    <radialGradient id="blob2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(640 930) rotate(20) scale(520 420)">
+      <stop stop-color="#E2DDFF" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#E2DDFF" stop-opacity="0"/>
     </radialGradient>
 
-    <!-- Soft container elevation -->
-    <filter id="elevationContainer" x="0" y="0" width="720" height="1280" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
-      <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 127 0"/>
-      <feOffset dy="30"/>
-      <feGaussianBlur stdDeviation="30"/>
-      <feColorMatrix type="matrix" values="0 0 0 0 0.18  0 0 0 0 0.12  0 0 0 0 0.42  0 0 0 0.16 0"/>
-      <feBlend mode="normal" in2="BackgroundImageFix" result="dropShadow"/>
-      <feBlend mode="normal" in="SourceGraphic" in2="dropShadow" result="shape"/>
+    <!-- Elevations -->
+    <filter id="elev-24" x="-120" y="-120" width="960" height="1526" color-interpolation-filters="sRGB">
+      <feOffset dy="28"/>
+      <feGaussianBlur stdDeviation="28"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.17  0 0 0 0 0.12  0 0 0 0 0.45  0 0 0 0.18 0"/>
+      <feBlend mode="normal" in2="SourceGraphic" result="shape"/>
     </filter>
 
-    <!-- Card elevation -->
-    <filter id="elevationCard" x="-50" y="-50" width="860" height="1380" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
-      <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 127 0"/>
+    <filter id="elev-16" x="-100" y="-100" width="920" height="1486" color-interpolation-filters="sRGB">
       <feOffset dy="18"/>
-      <feGaussianBlur stdDeviation="22"/>
-      <feColorMatrix type="matrix" values="0 0 0 0 0.23  0 0 0 0 0.16  0 0 0 0 0.48  0 0 0 0.18 0"/>
-      <feBlend mode="normal" in2="BackgroundImageFix" result="dropShadow"/>
-      <feBlend mode="normal" in="SourceGraphic" in2="dropShadow" result="shape"/>
+      <feGaussianBlur stdDeviation="20"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.18  0 0 0 0 0.14  0 0 0 0 0.40  0 0 0 0.16 0"/>
+      <feBlend mode="normal" in2="SourceGraphic" result="shape"/>
     </filter>
 
-    <!-- Floating button elevation -->
-    <filter id="elevationFloat" x="-50" y="-50" width="820" height="1340" filterUnits="userSpaceOnUse">
-      <feGaussianBlur stdDeviation="10"/>
-    </filter>
-
+    <!-- Accent -->
     <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#8C6CFF"/>
-      <stop offset="100%" stop-color="#6D47FF"/>
+      <stop stop-color="#7D5BFF"/>
+      <stop offset="1" stop-color="#6A44FF"/>
     </linearGradient>
 
-    <style>
-      .ui-font { font-family: 'Inter', 'SF Pro Text', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; }
-      .muted { fill: #9AA2B1; }
-      .primary { fill: #2D2F36; }
-      .week { fill: #A5ADC0; font-weight: 600; }
-      .time { fill: #7F8AA5; font-weight: 600; letter-spacing: 0.2px; }
-      .title { fill: #273046; font-weight: 700; }
-      .subtitle { fill: #9BA6BF; }
-    </style>
+    <!-- Typography classes -->
+    <style><![CDATA[
+      .ui { font-family: 'Inter', 'SF Pro Text', -apple-system, system-ui, Segoe UI, Roboto, Helvetica, Arial, sans-serif; }
+      .muted { fill: #A6AFC4; }
+      .primary { fill: #2B2E34; }
+      .week { fill: #A6AFC4; font-weight: 600; }
+      .time { fill: #7D88A6; font-weight: 600; letter-spacing: 0.2px; }
+      .title { fill: #252C3F; font-weight: 700; }
+      .subtitle { fill: #9BA5BF; }
+    ]]></style>
   </defs>
 
-  <!-- Background -->
-  <rect width="720" height="1280" rx="0" fill="url(#bgGradient)"/>
-  <rect width="720" height="1280" fill="url(#blobPurple)"/>
-  <rect width="720" height="1280" fill="url(#blobLavender)"/>
+  <!-- Backdrop -->
+  <rect width="720" height="1286" fill="url(#bg)"/>
+  <rect width="720" height="1286" fill="url(#blob1)"/>
+  <rect width="720" height="1286" fill="url(#blob2)"/>
 
   <!-- App container -->
-  <g filter="url(#elevationContainer)">
-    <rect x="120" y="80" width="560" height="1120" rx="48" fill="#FFFFFF"/>
+  <g filter="url(#elev-24)">
+    <rect x="116" y="72" width="588" height="1142" rx="50" fill="#FFFFFF"/>
   </g>
 
-  <!-- Header controls -->
-  <g class="ui-font">
-    <g transform="translate(120,80)">
-      <rect x="24" y="32" width="48" height="48" rx="16" fill="#FFFFFF" stroke="#E7E9F2"/>
-      <path d="M56 56 l10 -10 M56 56 l10 10" stroke="#6B7280" stroke-width="2.5" stroke-linecap="round" transform="rotate(180,56,56)"/>
+  <g class="ui" transform="translate(116,72)">
+    <!-- Header -->
+    <g>
+      <rect x="28" y="32" width="48" height="48" rx="16" fill="#FFFFFF" stroke="#E6E9F2"/>
+      <path d="M56 56 l10 -10 M56 56 l10 10" stroke="#707784" stroke-width="2.4" stroke-linecap="round" transform="rotate(180,56,56)"/>
+      <rect x="512" y="32" width="48" height="48" rx="16" fill="#FFFFFF" stroke="#E6E9F2"/>
+      <path d="M536 56 l10 -10 M536 56 l10 10" stroke="#707784" stroke-width="2.4" stroke-linecap="round"/>
 
-      <rect x="488" y="32" width="48" height="48" rx="16" fill="#FFFFFF" stroke="#E7E9F2"/>
-      <path d="M512 56 l10 -10 M512 56 l10 10" stroke="#6B7280" stroke-width="2.5" stroke-linecap="round"/>
+      <text x="294" y="58" text-anchor="middle" font-size="32" font-weight="700" class="primary">September</text>
+      <text x="294" y="84" text-anchor="middle" font-size="16" font-weight="600" class="muted">2021</text>
+    </g>
 
-      <text x="280" y="56" text-anchor="middle" font-size="32" class="primary" font-weight="700">September</text>
-      <text x="280" y="84" text-anchor="middle" font-size="16" class="muted" font-weight="600">2021</text>
+    <!-- Weekday labels -->
+    <g font-size="16" class="week" transform="translate(0,0)">
+      <text x="76"  y="140" text-anchor="middle">Mon</text>
+      <text x="144" y="140" text-anchor="middle">Tue</text>
+      <text x="212" y="140" text-anchor="middle">Wed</text>
+      <text x="280" y="140" text-anchor="middle">Thu</text>
+      <text x="348" y="140" text-anchor="middle">Fri</text>
+      <text x="416" y="140" text-anchor="middle">Sat</text>
+      <text x="484" y="140" text-anchor="middle">Sun</text>
+    </g>
 
-      <!-- Weekday labels -->
-      <g font-size="16" class="week">
-        <text x="64" y="140" text-anchor="middle">Mon</text>
-        <text x="132" y="140" text-anchor="middle">Tue</text>
-        <text x="200" y="140" text-anchor="middle">Wed</text>
-        <text x="268" y="140" text-anchor="middle">Thu</text>
-        <text x="336" y="140" text-anchor="middle">Fri</text>
-        <text x="404" y="140" text-anchor="middle">Sat</text>
-        <text x="472" y="140" text-anchor="middle">Sun</text>
-      </g>
-
-      <!-- Calendar grid numbers -->
-      <!-- Grid metrics: left=30+? We'll center to same x used above. Row height ~82 -->
-      <!-- Row 1: 31 30 1 2 3 4 5 -->
-      <g font-size="22" class="primary" text-anchor="middle">
-        <!-- helper positions replicated from weekday labels -->
-        <!-- Row 1 baseline y=188 -->
-        <text x="64"  y="188" class="muted">31</text>
-        <text x="132" y="188" class="muted">30</text>
-        <text x="200" y="188">1</text>
-        <!-- Selected day 2 -->
-        <g>
-          <rect x="246" y="162" width="44" height="44" rx="12" fill="url(#accent)"/>
-          <text x="268" y="190" fill="#FFFFFF" font-weight="700">2</text>
-          <!-- dots under selected day -->
-          <circle cx="268" cy="212" r="3" fill="#3CE3B2"/>
-          <circle cx="260" cy="212" r="3" fill="#7D66FF"/>
-          <circle cx="276" cy="212" r="3" fill="#7D66FF"/>
-        </g>
-        <text x="336" y="188">3</text>
-        <text x="404" y="188">4</text>
-        <text x="472" y="188">5</text>
-
-        <!-- Row 2: 6..12 baseline y=270 -->
-        <text x="64"  y="270">6</text>
-        <text x="132" y="270">7</text>
-        <text x="200" y="270">8</text>
-        <text x="268" y="270">9</text>
-        <text x="336" y="270">10</text>
-        <text x="404" y="270">11</text>
-        <text x="472" y="270">12</text>
-
-        <!-- Row 3 baseline y=352 -->
-        <text x="64"  y="352">13</text>
-        <text x="132" y="352">14</text>
-        <text x="200" y="352">15</text>
-        <text x="268" y="352">16</text>
-        <text x="336" y="352">17</text>
-        <text x="404" y="352">18</text>
-        <text x="472" y="352">19</text>
-
-        <!-- Row 4 baseline y=434 -->
-        <text x="64"  y="434">20</text>
-        <text x="132" y="434">21</text>
-        <text x="200" y="434">22</text>
-        <text x="268" y="434">23</text>
-        <text x="336" y="434">24</text>
-        <text x="404" y="434">25</text>
-        <text x="472" y="434">26</text>
-
-        <!-- Row 5 baseline y=516 -->
-        <text x="64"  y="516">27</text>
-        <text x="132" y="516">28</text>
-        <text x="200" y="516">29</text>
-        <text x="268" y="516">30</text>
-        <text x="336" y="516" class="muted">1</text>
-        <text x="404" y="516" class="muted">2</text>
-        <text x="472" y="516" class="muted">3</text>
-      </g>
-
-      <!-- A sampling of tiny event dots under various dates -->
+    <!-- Dates grid -->
+    <g font-size="22" class="primary" text-anchor="middle">
+      <!-- Row baseline ys -->
+      <!-- 1st row -->
+      <text x="76"  y="188" class="muted">31</text>
+      <text x="144" y="188" class="muted">30</text>
+      <text x="212" y="188">1</text>
+      <!-- Selected 2 -->
       <g>
-        <!-- 3rd Fri dots -->
-        <circle cx="336" cy="212" r="3" fill="#7D66FF"/>
-        <circle cx="344" cy="212" r="3" fill="#3AD0FF"/>
-        <!-- 6 Mon dot -->
-        <circle cx="64" cy="292" r="3" fill="#30D158"/>
-        <!-- 10 Fri dots -->
-        <circle cx="336" cy="292" r="3" fill="#30D158"/>
-        <circle cx="344" cy="292" r="3" fill="#7D66FF"/>
-        <circle cx="352" cy="292" r="3" fill="#3AD0FF"/>
-        <!-- 15 Wed dot -->
-        <circle cx="200" cy="374" r="3" fill="#8B80FF"/>
-        <!-- 22 Wed dots -->
-        <circle cx="200" cy="456" r="3" fill="#30D158"/>
-        <circle cx="208" cy="456" r="3" fill="#7D66FF"/>
-        <!-- 31 Fri dots mimic -->
-        <circle cx="336" cy="538" r="3" fill="#3AD0FF"/>
-        <circle cx="344" cy="538" r="3" fill="#7D66FF"/>
-        <circle cx="352" cy="538" r="3" fill="#30D158"/>
+        <rect x="258" y="162" width="44" height="44" rx="14" fill="url(#accent)"/>
+        <text x="280" y="190" fill="#FFFFFF" font-weight="700">2</text>
+        <circle cx="272" cy="212" r="3.2" fill="#7D5BFF"/>
+        <circle cx="280" cy="212" r="3.2" fill="#36D2B2"/>
+        <circle cx="288" cy="212" r="3.2" fill="#7D5BFF"/>
       </g>
+      <text x="348" y="188">3</text>
+      <text x="416" y="188">4</text>
+      <text x="484" y="188">5</text>
 
-      <!-- Floating card over calendar: Design new UX -->
-      <g filter="url(#elevationCard)">
-        <rect x="20" y="458" width="520" height="132" rx="24" fill="#FFFFFF"/>
-        <!-- time + leading green dot -->
-        <circle cx="44" cy="486" r="6" fill="#2AD39B"/>
-        <text x="62" y="490" class="time" font-size="18" text-anchor="start">10:00–13:00</text>
-        <!-- menu dots -->
-        <circle cx="518" cy="520" r="3" fill="#C7CCDA"/>
-        <circle cx="518" cy="532" r="3" fill="#C7CCDA"/>
-        <circle cx="518" cy="544" r="3" fill="#C7CCDA"/>
-        <!-- title and subtitle -->
-        <text x="44" y="528" class="title" font-size="24">Design new UX flow for Michael</text>
-        <text x="44" y="556" class="subtitle" font-size="18">Start from screen 16</text>
-      </g>
+      <!-- Row 2 -->
+      <text x="76"  y="270">6</text>
+      <text x="144" y="270">7</text>
+      <text x="212" y="270">8</text>
+      <text x="280" y="270">9</text>
+      <text x="348" y="270">10</text>
+      <text x="416" y="270">11</text>
+      <text x="484" y="270">12</text>
 
-      <!-- List item 1 -->
-      <g filter="url(#elevationCard)">
-        <rect x="40" y="620" width="480" height="120" rx="22" fill="#FFFFFF"/>
-        <circle cx="64" cy="646" r="6" fill="#8B80FF"/>
-        <text x="82" y="650" class="time" font-size="18">14:00–15:00</text>
-        <text x="64" y="684" class="title" font-size="22">Brainstorm with the team</text>
-        <text x="64" y="708" class="subtitle" font-size="16">Define the problem or question that..</text>
-        <text x="350" y="708" class="subtitle" font-size="16" fill="#7D66FF">View more</text>
-        <circle cx="502" cy="676" r="3" fill="#C7CCDA"/>
-        <circle cx="502" cy="688" r="3" fill="#C7CCDA"/>
-        <circle cx="502" cy="700" r="3" fill="#C7CCDA"/>
-      </g>
+      <!-- Row 3 -->
+      <text x="76"  y="352">13</text>
+      <text x="144" y="352">14</text>
+      <text x="212" y="352">15</text>
+      <text x="280" y="352">16</text>
+      <text x="348" y="352">17</text>
+      <text x="416" y="352">18</text>
+      <text x="484" y="352">19</text>
 
-      <!-- List item 2 -->
-      <g filter="url(#elevationCard)">
-        <rect x="40" y="760" width="480" height="120" rx="22" fill="#FFFFFF"/>
-        <circle cx="64" cy="786" r="6" fill="#31C7FF"/>
-        <text x="82" y="790" class="time" font-size="18">19:00–20:00</text>
-        <text x="64" y="824" class="title" font-size="22">Workout with Ella</text>
-        <text x="64" y="848" class="subtitle" font-size="16">We will do the legs and back workout</text>
-        <circle cx="502" cy="816" r="3" fill="#C7CCDA"/>
-        <circle cx="502" cy="828" r="3" fill="#C7CCDA"/>
-        <circle cx="502" cy="840" r="3" fill="#C7CCDA"/>
-      </g>
+      <!-- Row 4 -->
+      <text x="76"  y="434">20</text>
+      <text x="144" y="434">21</text>
+      <text x="212" y="434">22</text>
+      <text x="280" y="434">23</text>
+      <text x="348" y="434">24</text>
+      <text x="416" y="434">25</text>
+      <text x="484" y="434">26</text>
 
-      <!-- Bottom bar and FAB -->
+      <!-- Row 5 -->
+      <text x="76"  y="516">27</text>
+      <text x="144" y="516">28</text>
+      <text x="212" y="516">29</text>
+      <text x="280" y="516">30</text>
+      <text x="348" y="516" class="muted">1</text>
+      <text x="416" y="516" class="muted">2</text>
+      <text x="484" y="516" class="muted">3</text>
+    </g>
+
+    <!-- Event dots across days -->
+    <g>
+      <circle cx="348" cy="212" r="3.2" fill="#7D5BFF"/>
+      <circle cx="356" cy="212" r="3.2" fill="#39D1FF"/>
+
+      <circle cx="76" cy="292" r="3.2" fill="#2FD058"/>
+
+      <circle cx="348" cy="292" r="3.2" fill="#2FD058"/>
+      <circle cx="356" cy="292" r="3.2" fill="#7D5BFF"/>
+      <circle cx="364" cy="292" r="3.2" fill="#39D1FF"/>
+
+      <circle cx="212" cy="374" r="3.2" fill="#8B80FF"/>
+
+      <circle cx="212" cy="456" r="3.2" fill="#2FD058"/>
+      <circle cx="220" cy="456" r="3.2" fill="#7D5BFF"/>
+
+      <circle cx="348" cy="538" r="3.2" fill="#39D1FF"/>
+      <circle cx="356" cy="538" r="3.2" fill="#7D5BFF"/>
+      <circle cx="364" cy="538" r="3.2" fill="#2FD058"/>
+    </g>
+
+    <!-- Floating card (Design new UX) -->
+    <g filter="url(#elev-16)">
+      <rect x="16" y="462" width="556" height="134" rx="24" fill="#FFFFFF"/>
+      <circle cx="40" cy="490" r="6" fill="#2BD09D"/>
+      <text x="58" y="494" class="time" font-size="18">10:00–13:00</text>
+      <circle cx="554" cy="524" r="3" fill="#C8CDDA"/>
+      <circle cx="554" cy="536" r="3" fill="#C8CDDA"/>
+      <circle cx="554" cy="548" r="3" fill="#C8CDDA"/>
+      <text x="40" y="532" class="title" font-size="24">Design new UX flow for Michael</text>
+      <text x="40" y="560" class="subtitle" font-size="18">Start from screen 16</text>
+    </g>
+
+    <!-- List item: Brainstorm -->
+    <g filter="url(#elev-16)">
+      <rect x="36" y="626" width="516" height="118" rx="22" fill="#FFFFFF"/>
+      <circle cx="60" cy="650" r="6" fill="#8B80FF"/>
+      <text x="78" y="654" class="time" font-size="18">14:00–15:00</text>
+      <text x="60" y="688" class="title" font-size="22">Brainstorm with the team</text>
+      <text x="60" y="712" class="subtitle" font-size="16">Define the problem or question that..</text>
+      <text x="350" y="712" font-size="16" fill="#7D5BFF" font-weight="600">View more</text>
+      <circle cx="534" cy="676" r="3" fill="#C8CDDA"/>
+      <circle cx="534" cy="688" r="3" fill="#C8CDDA"/>
+      <circle cx="534" cy="700" r="3" fill="#C8CDDA"/>
+    </g>
+
+    <!-- List item: Workout -->
+    <g filter="url(#elev-16)">
+      <rect x="36" y="766" width="516" height="118" rx="22" fill="#FFFFFF"/>
+      <circle cx="60" cy="790" r="6" fill="#31C7FF"/>
+      <text x="78" y="794" class="time" font-size="18">19:00–20:00</text>
+      <text x="60" y="828" class="title" font-size="22">Workout with Ella</text>
+      <text x="60" y="852" class="subtitle" font-size="16">We will do the legs and back workout</text>
+      <circle cx="534" cy="816" r="3" fill="#C8CDDA"/>
+      <circle cx="534" cy="828" r="3" fill="#C8CDDA"/>
+      <circle cx="534" cy="840" r="3" fill="#C8CDDA"/>
+    </g>
+
+    <!-- Bottom bar with concave notch -->
+    <g>
+      <path d="M0 978 a36 36 0 0 1 36 -36 h486 a36 36 0 0 1 36 36 v66 a36 36 0 0 1 -36 36 H36 a36 36 0 0 1 -36 -36 v-66 z" fill="#FFFFFF"/>
+      <!-- Notch shadow under FAB -->
+      <ellipse cx="294" cy="1014" rx="64" ry="24" fill="#D8D4FF" opacity="0.45"/>
+
+      <!-- FAB -->
       <g>
-        <!-- Bottom bar background shape -->
-        <rect x="0" y="962" width="560" height="138" rx="36" fill="#FFFFFF"/>
-        <!-- floating notch shadow -->
-        <g filter="url(#elevationFloat)">
-          <ellipse cx="280" cy="1004" rx="60" ry="22" fill="#DAD7FF" opacity="0.35"/>
-        </g>
-        <!-- FAB -->
-        <g>
-          <circle cx="280" cy="1004" r="44" fill="url(#accent)"/>
-          <rect x="272" y="993" width="16" height="22" rx="2" fill="#FFFFFF"/>
-          <rect x="269" y="999" width="22" height="16" rx="2" fill="#FFFFFF" transform="rotate(-90 269 999)"/>
-        </g>
-
-        <!-- Bottom icons -->
-        <!-- Calendar icon -->
-        <g transform="translate(56,1004)">
-          <rect x="-16" y="-12" width="32" height="24" rx="6" fill="#F3F4F9" stroke="#DCE0EA"/>
-          <rect x="-16" y="-16" width="32" height="10" rx="4" fill="#8B80FF"/>
-          <circle cx="-6" cy="-2" r="2" fill="#8B80FF"/>
-          <circle cx="2" cy="-2" r="2" fill="#8B80FF"/>
-          <circle cx="10" cy="-2" r="2" fill="#8B80FF"/>
-        </g>
-        <!-- Clock icon -->
-        <g transform="translate(168,1004)">
-          <circle cx="0" cy="0" r="14" fill="#F3F4F9" stroke="#DCE0EA"/>
-          <path d="M0 -6 V2 L6 6" stroke="#8B80FF" stroke-width="2.5" stroke-linecap="round"/>
-        </g>
-        <!-- Bell icon -->
-        <g transform="translate(392,1004)">
-          <path d="M0 -10 C-9 -10 -12 -4 -12 2 V8 H12 V2 C12 -4 9 -10 0 -10 Z" fill="#F3F4F9" stroke="#DCE0EA"/>
-          <circle cx="0" cy="10" r="3" fill="#8B80FF"/>
-        </g>
-        <!-- Profile icon -->
-        <g transform="translate(504,1004)">
-          <circle cx="0" cy="-6" r="6" fill="#F3F4F9" stroke="#DCE0EA"/>
-          <rect x="-10" y="2" width="20" height="10" rx="5" fill="#F3F4F9" stroke="#DCE0EA"/>
-        </g>
+        <circle cx="294" cy="1006" r="46" fill="url(#accent)"/>
+        <rect x="286" y="994" width="16" height="24" rx="2" fill="#FFFFFF"/>
+        <rect x="283" y="1000" width="24" height="16" rx="2" fill="#FFFFFF" transform="rotate(-90 283 1000)"/>
       </g>
 
+      <!-- Bottom icons -->
+      <g transform="translate(68,1006)">
+        <rect x="-16" y="-12" width="32" height="24" rx="6" fill="#F4F5FA" stroke="#E1E4EE"/>
+        <rect x="-16" y="-16" width="32" height="10" rx="4" fill="#7D5BFF"/>
+        <circle cx="-6" cy="-2" r="2" fill="#7D5BFF"/>
+        <circle cx="2" cy="-2" r="2" fill="#7D5BFF"/>
+        <circle cx="10" cy="-2" r="2" fill="#7D5BFF"/>
+      </g>
+      <g transform="translate(184,1006)">
+        <circle cx="0" cy="0" r="14" fill="#F4F5FA" stroke="#E1E4EE"/>
+        <path d="M0 -6 V2 L6 6" stroke="#7D5BFF" stroke-width="2.5" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(404,1006)">
+        <path d="M0 -10 C-9 -10 -12 -4 -12 2 V8 H12 V2 C12 -4 9 -10 0 -10 Z" fill="#F4F5FA" stroke="#E1E4EE"/>
+        <circle cx="0" cy="10" r="3" fill="#7D5BFF"/>
+      </g>
+      <g transform="translate(520,1006)">
+        <circle cx="0" cy="-6" r="6" fill="#F4F5FA" stroke="#E1E4EE"/>
+        <rect x="-10" y="2" width="20" height="10" rx="5" fill="#F4F5FA" stroke="#E1E4EE"/>
+      </g>
     </g>
   </g>
 </svg>
